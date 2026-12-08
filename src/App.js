@@ -9,6 +9,7 @@ import Organos from "./Organos";
 import Doctores from "./Doctores";
 import Intervnueva from "./Intervnueva";
 import Intervbuscar from "./Intervbuscar";
+import Resultados from "./Resultados";
 import ChangePass from "./ChangePass";
 
 class App extends Component {
@@ -45,6 +46,7 @@ class App extends Component {
           <Route path="/pacientes" element={<Pacientes vtoken={token} />} />
           <Route path="/intervnueva" element={<Intervnueva vtoken={token} />} />
           <Route path="/intervbuscar" element={<Intervbuscar vtoken={token} />} />
+          <Route path="/resultados" element={<Resultados vtoken={token} />} />
           <Route path="/doctores" element={<Doctores vtoken={token} />} />
           <Route path="/organos" element={<Organos vtoken={token} />} />
           <Route path="/passchange" element={<ChangePass vtoken={token} />} />

@@ -5,9 +5,7 @@ import ToastContainer from "react-bootstrap/ToastContainer";
 
 const API = "http://localhost:8080/robiotics";
 
-/* ============================================================
-   Modal de búsqueda reutilizable (pacientes y médicos)
-   ============================================================ */
+/*   Modal de búsqueda reutilizable (pacientes y médicos) */
 function ModalBusqueda({
   id, titulo, visible,
   codigo, setCodigo, nombre, setNombre,
@@ -108,19 +106,17 @@ function CabeceraTarjeta({ icono, titulo, subtitulo, children }) {
   );
 }
 
-/* ============================================================
-   Pantalla de nueva intervención
-   ============================================================ */
+/* Pantalla de nueva intervención */
 const Intervnueva = (props) => {
 
-  // ----- Datos de la intervención -----
+  // Datos de la intervención 
   const [codpaciente, setCodpaciente] = useState(0);
   const [nombpaciente, setNombpaciente] = useState("");
   const [coddoctor, setCoddoctor] = useState(0);
   const [nombDoctor, setNombDoctor] = useState("");
   const [fechInterv, setFechInterv] = useState("");
 
-  // ----- Búsqueda de paciente -----
+  //  Búsqueda de paciente 
   const [vermodal, setVermodal] = useState(false);
   const [searchcodigo, setSearchCodigo] = useState("");
   const [searchnombre, setSearchNombre] = useState("");
@@ -128,7 +124,7 @@ const Intervnueva = (props) => {
   const [searchgrilla, setSearchGrilla] = useState([]);
   const [searchMessage, setSearchMessage] = useState("");
 
-  // ----- Búsqueda de médico -----
+  // Búsqueda de médico 
   const [vermodalDoc, setVermodalDoc] = useState(false);
   const [searchDoccodigo, setSearchDocCodigo] = useState("");
   const [searchDocnombre, setSearchDocNombre] = useState("");
@@ -136,18 +132,18 @@ const Intervnueva = (props) => {
   const [searchDocgrilla, setSearchDocGrilla] = useState([]);
   const [searchDocMessage, setSearchDocMessage] = useState("");
 
-  // ----- Catálogos -----
+  //  Catálogos 
   const [listOrganos, setListOrganos] = useState([]);
   const [orgValores, setOrgValores] = useState({});
   const [listMedica, setListMedica] = useState([]);
 
-  // ----- Ruta y presupuesto -----
+  // Ruta y presupuesto 
   const [intervGrilla, setIntervGrilla] = useState([]);
   const [presupErrMessage, setPresupErrMessage] = useState([]);
   const [presupCosto, setPresupCosto] = useState(0);
   const [presupTiempo, setPresupTiempo] = useState(0);
 
-  // ----- Toast -----
+  //  Toast 
   const [showToast, setShowToast] = useState(false);
   const [textoToast, setTextoToast] = useState("");
 
@@ -156,7 +152,7 @@ const Intervnueva = (props) => {
     setShowToast(true);
   }
 
-  /* ================= Carga de catálogos ================= */
+  /*  Carga de catálogos */
 
   // Órganos y valores (costo / tiempo de cada estudio)
   useEffect(() => {
@@ -183,7 +179,7 @@ const Intervnueva = (props) => {
       .catch((error) => console.error("Error cargando medicación", error));
   }, []);
 
-  /* ================= Ruta de órganos ================= */
+  /* Ruta de órganos  */
 
   // Arma una fila nueva de la ruta para el órgano indicado
   function filaParaOrgano(organo, medica = 0) {
@@ -233,7 +229,7 @@ const Intervnueva = (props) => {
     setIntervGrilla(intervGrilla.filter((_, i) => i !== fila));
   }
 
-  /* ================= Presupuesto ================= */
+  /*  Presupuesto  */
 
   // Calcula costo, tiempo y errores. Devuelve el resultado para poder usarlo
   // enseguida (el estado de React no se actualiza en el momento).
@@ -334,7 +330,7 @@ const Intervnueva = (props) => {
     }
   }
 
-  /* ================= Búsqueda de paciente ================= */
+  /*  Búsqueda de paciente  */
 
   function handleSearchShow() {
     setSearchCodigo("");
@@ -391,7 +387,7 @@ const Intervnueva = (props) => {
     }
   }
 
-  /* ================= Búsqueda de médico ================= */
+  /* Búsqueda de médico */
 
   function handleSearchDocShow() {
     setSearchDocCodigo("");
@@ -448,7 +444,7 @@ const Intervnueva = (props) => {
     }
   }
 
-  /* ================= Pantalla ================= */
+  /*  Pantalla */
 
   const labelClass = "form-label text-uppercase text-secondary fw-bold small";
   const labelStyle = { fontSize: "0.75rem" };
@@ -472,7 +468,7 @@ const Intervnueva = (props) => {
       <div className="row justify-content-center">
         <div className="col-12 col-xl-10">
 
-          {/* ================= Tarjeta 1: Datos ================= */}
+          {/*  Tarjeta 1: Datos  */}
           <div className="card border-0 shadow-sm rounded-3 bg-white mb-4">
             <CabeceraTarjeta icono="bi-clipboard2-pulse" titulo="Datos de la Intervención"
               subtitulo="Seleccione el paciente, el médico y la fecha" />
@@ -514,7 +510,7 @@ const Intervnueva = (props) => {
             </div>
           </div>
 
-          {/* ================= Tarjeta 2: Ruta ================= */}
+          {/*  Tarjeta 2: Ruta  */}
           <div className="card border-0 shadow-sm rounded-3 bg-white mb-4">
             <CabeceraTarjeta icono="bi-diagram-3" titulo="Ruta de Órganos"
               subtitulo="Agregue los órganos y marque los estudios a realizar">
@@ -599,7 +595,7 @@ const Intervnueva = (props) => {
             </div>
           </div>
 
-          {/* ================= Tarjeta 3: Presupuesto ================= */}
+          {/*  Tarjeta 3: Presupuesto  */}
           <div className="card border-0 shadow-sm rounded-3 bg-white mb-4">
             <CabeceraTarjeta icono="bi-calculator" titulo="Presupuesto"
               subtitulo="Calcule el costo y el tiempo antes de confirmar" />
@@ -658,7 +654,7 @@ const Intervnueva = (props) => {
         </div>
       </div>
 
-      {/* ================= Modales ================= */}
+      {/*  Modales  */}
       {(vermodal || vermodalDoc) && <div className="modal-backdrop fade show"></div>}
 
       <ModalBusqueda
@@ -681,7 +677,7 @@ const Intervnueva = (props) => {
         onCerrar={handleSearchDocClose} onSeleccionar={handleDocSelected}
       />
 
-      {/* ================= Toast ================= */}
+      {/* Toast  */}
       <ToastContainer position="bottom-end" className="p-3" style={{ zIndex: 1100 }}>
         <Toast onClose={() => setShowToast(false)} show={showToast} delay={3000} autohide>
           <Toast.Body>{textoToast}</Toast.Body>

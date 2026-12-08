@@ -503,7 +503,20 @@ async function handlesearchPac(e){
 
 
 
-
+/* fetch de búsqueda */
+/*
+var options = {
+  method: 'POST',
+  headers: {
+  'Content-Type': 'application/json'
+  },
+  mode: 'cors',
+  credential : 'include',
+  body:  jstring,
+  //JSON.stringify({"code" : 4, "activo" : true}),
+  
+  };
+  */
 
 fetch(`${url}?${params}`)
 .then( response => response.json())
@@ -618,7 +631,20 @@ async function handlesearchDoc(e){
 
 
 
-
+/* fetch de búsqueda */
+/*
+var options = {
+  method: 'POST',
+  headers: {
+  'Content-Type': 'application/json'
+  },
+  mode: 'cors',
+  credential : 'include',
+  body:  jstring,
+  //JSON.stringify({"code" : 4, "activo" : true}),
+  
+  };
+*/
 fetch(`${url}?${params}`)
 .then( response => response.json())
 .then( data => {
