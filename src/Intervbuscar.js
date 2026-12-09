@@ -1,7 +1,7 @@
 // Intervbuscar.js
 import React, { useState, useEffect } from "react";
 
-const API = "http://localhost:8080/robiotics";
+const API = process.env.REACT_APP_API_URL + "";
 
 /* Utilidades de formato*/
 
@@ -792,7 +792,7 @@ export default Intervbuscar;
 //       var url;
 //       const params = new URLSearchParams();
 //       jstring = '{}';
-//               url = "http://localhost:8080/robiotics/org/traertodos";
+//               url = process.env.REACT_APP_API_URL + "/org/traertodos";
 
 //           /* fetch de búsqueda */
 //           /*
@@ -830,7 +830,7 @@ export default Intervbuscar;
 //         var url1;
 //         const params = new URLSearchParams();
 //         jstring1 = '{}';
-//                 url1 = "http://localhost:8080/robiotics/medica/traertodos";
+//                 url1 = process.env.REACT_APP_API_URL + "/medica/traertodos";
   
 //             /* fetch de búsqueda */
 //             /*
@@ -948,7 +948,7 @@ export default Intervbuscar;
 //         //        "code" : "' + searchDoccodigo +  '", "token" : "' + props.vtoken + '", ' + msgactivo +  '}';
 //         jstring = jstring + '}';   
 //         console.log("cadena búsqueda", jstring);
-//         url = "http://localhost:8080/robiotics/interv/traeralgunos";
+//         url = process.env.REACT_APP_API_URL + "/interv/traeralgunos";
       
     
       
@@ -1098,7 +1098,7 @@ export default Intervbuscar;
 //       var url;
 //       const params = new URLSearchParams();
 //       jstring = '{}';
-//               url = "http://localhost:8080/robiotics/org/traertodos";
+//               url = process.env.REACT_APP_API_URL + "/org/traertodos";
 
 //           /* fetch de búsqueda */
 //          /* var options = {
@@ -1135,7 +1135,7 @@ export default Intervbuscar;
 //         var url1;
 //         const params = new URLSearchParams();
 //         jstring1 = '{}';
-//                 url1 = "http://localhost:8080/robiotics/medica/traertodos";
+//                 url1 = process.env.REACT_APP_API_URL + "/medica/traertodos";
   
 //             /* fetch de búsqueda */
 //             /*
@@ -1247,7 +1247,7 @@ export default Intervbuscar;
 //         params.append('code', searchcodigo);
 //         params.append('token', props.vtoken);
 //         params.append('msg', msgactivo);
-//         url = "http://localhost:8080/robiotics/pac/findcode";
+//         url = process.env.REACT_APP_API_URL + "/pac/findcode";
 //       }
 //       else
 //       {
@@ -1256,14 +1256,14 @@ export default Intervbuscar;
 //           jstring = '{ "nombre" : "' + searchnombre + '", '+ msgactivo +  '}';
 //           params.append('nombre', searchnombre);
 //           params.append('msg', msgactivo);
-//           url = "http://localhost:8080/robiotics/pac/findname";
+//           url = process.env.REACT_APP_API_URL + "/pac/findname";
     
 //         }
 //         else
 //         {
 //           jstring = '{'+ msgactivo + '}';
 //           params.append('msg', msgactivo);
-//           url = "http://localhost:8080/robiotics/pac/findall";
+//           url = process.env.REACT_APP_API_URL + "/pac/findall";
     
 //         }
     
@@ -1379,7 +1379,7 @@ export default Intervbuscar;
 //         params.append('code', searchcodigo);
 //         params.append('token', props.vtoken);
 //         params.append('msg', msgactivo);
-//         url = "http://localhost:8080/robiotics/doctor/findcode";
+//         url = process.env.REACT_APP_API_URL + "/doctor/findcode";
 //       }
 //       else
 //       {
@@ -1388,14 +1388,14 @@ export default Intervbuscar;
 //           jstring = '{ "nombre" : "' + searchDocnombre + '", '+ msgactivo +  '}';
 //           params.append('nombre', searchDocnombre);
 //           params.append('msg', msgactivo);
-//           url = "http://localhost:8080/robiotics/doctor/findname";
+//           url = process.env.REACT_APP_API_URL + "/doctor/findname";
     
 //         }
 //         else
 //         {
 //           jstring = '{'+ msgactivo + '}'; 
 //           params.append('msg', msgactivo);
-//           url = "http://localhost:8080/robiotics/doctor/findall";
+//           url = process.env.REACT_APP_API_URL + "/doctor/findall";
     
 //         }
     

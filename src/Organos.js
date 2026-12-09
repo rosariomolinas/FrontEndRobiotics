@@ -1,7 +1,7 @@
 // Organos.js
 import React, { useState, useEffect } from "react";
 
-const API = "http://localhost:8080/robiotics/org";
+const API = process.env.REACT_APP_API_URL + "/org";
 
 const Organos = (props) => {
 
@@ -668,21 +668,21 @@ export default Organos;
 //         params.append('token', props.vtoken);
 //         params.append('msg', msgactivo);
 //         console.log (jstring);
-//         url = "http://localhost:8080/robiotics/org/findcode";
+//         url = process.env.REACT_APP_API_URL + "/org/findcode";
 //       }
 //       else
 //       {
 //         if (searchnombre)
 //         {
 //           jstring = '{ "nombre" : "' + searchnombre + '", '+ msgactivo +  '}';
-//           url = "http://localhost:8080/robiotics/org/findname";
+//           url = process.env.REACT_APP_API_URL + "/org/findname";
 //           params.append('nombre', searchnombre);
 //            params.append('msg', msgactivo);
 //         }
 //         else
 //         {
 //           jstring = '{'+ msgactivo + '}';
-//           url = "http://localhost:8080/robiotics/org/findall";
+//           url = process.env.REACT_APP_API_URL + "/org/findall";
 //           params.append('msg', msgactivo);
 //         }
     
@@ -775,7 +775,7 @@ export default Organos;
 //       if (codigo)
 //       { 
 //       jstring = '{ "code" : "' + codigo +  '"}';
-//       url = "http://localhost:8080/robiotics/pac/remove";
+//       url = process.env.REACT_APP_API_URL + "/pac/remove";
 
 
 //       var options = {
@@ -847,13 +847,13 @@ export default Organos;
 //         {
 //           json = '{ "code" : ' + codigo + ', ' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/pac/update";
+//           url = process.env.REACT_APP_API_URL + "/pac/update";
 //         }
 //         else 
 //         {
 //           json = '{' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/pac/addnew";
+//           url = process.env.REACT_APP_API_URL + "/pac/addnew";
 //         }
   
 //         var options = {
@@ -904,7 +904,7 @@ export default Organos;
 //       { 
 //         jstring = '{ "code" : "' + codigo +  '", "token" : "' + props.vtoken + '"}';
 //       //jstring = '{ "code" : "' + codigo +  '"}';
-//       url = "http://localhost:8080/robiotics/pac/findcode";
+//       url = process.env.REACT_APP_API_URL + "/pac/findcode";
 
 // /*
 //       var options = {

@@ -1,7 +1,7 @@
 // Pacientes.js
 import React, { useState, useEffect } from "react";
 
-const API = "http://localhost:8080/robiotics/pac";
+const API = process.env.REACT_APP_API_URL + "/pac";
 
 const Pacientes = (props) => {
 
@@ -683,21 +683,21 @@ export default Pacientes;
 //   params.append('token', props.vtoken);
 //   params.append('activo', msgactivo);
 //         console.log (jstring);
-//         url = "http://localhost:8080/robiotics/pac/findcode";
+//         url = process.env.REACT_APP_API_URL + "/pac/findcode";
 //       }
 //       else
 //       {
 //         if (searchnombre)
 //         {
 //           jstring = '{ "nombre" : "' + searchnombre + '", '+ msgactivo +  '}';
-//           url = "http://localhost:8080/robiotics/pac/findname";
+//           url = process.env.REACT_APP_API_URL + "/pac/findname";
 //           params.append('nombre', searchnombre);
 //           params.append('msg', msgactivo);
 //         }
 //         else
 //         {
 //           jstring = '{'+ msgactivo + '}';
-//           url = "http://localhost:8080/robiotics/pac/findall";
+//           url = process.env.REACT_APP_API_URL + "/pac/findall";
 //           params.append('msg', msgactivo);
 //         }
     
@@ -809,7 +809,7 @@ export default Pacientes;
 //       if (codigo)
 //       { 
 //       jstring = '{ "code" : "' + codigo +  '"}';
-//       url = "http://localhost:8080/robiotics/pac/remove";
+//       url = process.env.REACT_APP_API_URL + "/pac/remove";
 
 
 //       var options = {
@@ -885,7 +885,7 @@ export default Pacientes;
 //           vmeth = 'PUT';
 //           json = '{ "code" : ' + codigo + ', ' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/pac/update";
+//           url = process.env.REACT_APP_API_URL + "/pac/update";
 //         }
 //         else 
 //         // create
@@ -893,7 +893,7 @@ export default Pacientes;
 //           vmeth = 'POST';
 //           json = '{' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/pac/addnew";
+//           url = process.env.REACT_APP_API_URL + "/pac/addnew";
 //         }
   
 //         var options = {
@@ -945,7 +945,7 @@ export default Pacientes;
 //         jstring = '{ "code" : "' + codigo +  '", "token" : "' + props.vtoken + '"}';
 //         params.append('code', codigo);
 //       params.append('token', props.vtoken);
-//       url = "http://localhost:8080/robiotics/pac/findcode";
+//       url = process.env.REACT_APP_API_URL + "/pac/findcode";
 
 
 //       var options = {
@@ -1330,21 +1330,21 @@ export default Pacientes;
 //   params.append('token', props.vtoken);
 //   params.append('activo', msgactivo);
 //         console.log (jstring);
-//         url = "http://localhost:8080/robiotics/pac/findcode";
+//         url = process.env.REACT_APP_API_URL + "/pac/findcode";
 //       }
 //       else
 //       {
 //         if (searchnombre)
 //         {
 //           jstring = '{ "nombre" : "' + searchnombre + '", '+ msgactivo +  '}';
-//           url = "http://localhost:8080/robiotics/pac/findname";
+//           url = process.env.REACT_APP_API_URL + "/pac/findname";
 //           params.append('nombre', searchnombre);
 //           params.append('msg', msgactivo);
 //         }
 //         else
 //         {
 //           jstring = '{'+ msgactivo + '}';
-//           url = "http://localhost:8080/robiotics/pac/findall";
+//           url = process.env.REACT_APP_API_URL + "/pac/findall";
 //           params.append('msg', msgactivo);
 //         }
     
@@ -1456,7 +1456,7 @@ export default Pacientes;
 //       if (codigo)
 //       { 
 //       jstring = '{ "code" : "' + codigo +  '"}';
-//       url = "http://localhost:8080/robiotics/pac/remove";
+//       url = process.env.REACT_APP_API_URL + "/pac/remove";
 
 
 //       var options = {
@@ -1532,7 +1532,7 @@ export default Pacientes;
 //           vmeth = 'PUT';
 //           json = '{ "code" : ' + codigo + ', ' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/pac/update";
+//           url = process.env.REACT_APP_API_URL + "/pac/update";
 //         }
 //         else 
 //         // create
@@ -1540,7 +1540,7 @@ export default Pacientes;
 //           vmeth = 'POST';
 //           json = '{' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/pac/addnew";
+//           url = process.env.REACT_APP_API_URL + "/pac/addnew";
 //         }
   
 //         var options = {
@@ -1592,7 +1592,7 @@ export default Pacientes;
 //         jstring = '{ "code" : "' + codigo +  '", "token" : "' + props.vtoken + '"}';
 //         params.append('code', codigo);
 //       params.append('token', props.vtoken);
-//       url = "http://localhost:8080/robiotics/pac/findcode";
+//       url = process.env.REACT_APP_API_URL + "/pac/findcode";
 
 
 //       var options = {

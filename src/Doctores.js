@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 
 // Misma ruta que usan Intervnueva e Intervbuscar
-const API = "http://localhost:8080/robiotics/doctor";
+const API = process.env.REACT_APP_API_URL + "/doctor";
 
 const Doctores = (props) => {
 
@@ -678,21 +678,21 @@ export default Doctores;
 //         params.append('token', props.vtoken);
 //         params.append('msg', msgactivo);
 //         console.log (jstring);
-//         url = "http://localhost:8080/robiotics/doc/findcode";
+//         url = process.env.REACT_APP_API_URL + "/doc/findcode";
 //       }
 //       else
 //       {
 //         if (searchnombre)
 //         {
 //           jstring = '{ "nombre" : "' + searchnombre + '", '+ msgactivo +  '}';
-//           url = "http://localhost:8080/robiotics/doc/findname";
+//           url = process.env.REACT_APP_API_URL + "/doc/findname";
 //           params.append('nombre', searchnombre);
 //           params.append('msg', msgactivo);
 //         }
 //         else
 //         {
 //           jstring = '{'+ msgactivo + '}';
-//           url = "http://localhost:8080/robiotics/doc/findall";
+//           url = process.env.REACT_APP_API_URL + "/doc/findall";
 //           params.append('msg', msgactivo);
 //         }
     
@@ -786,7 +786,7 @@ export default Doctores;
 //       if (codigo)
 //       { 
 //       jstring = '{ "code" : "' + codigo +  '"}';
-//       url = "http://localhost:8080/robiotics/doc/remove";
+//       url = process.env.REACT_APP_API_URL + "/doc/remove";
 
 
 //       var options = {
@@ -858,13 +858,13 @@ export default Doctores;
 //         {
 //           json = '{ "code" : ' + codigo + ', ' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/doc/update";
+//           url = process.env.REACT_APP_API_URL + "/doc/update";
 //         }
 //         else 
 //         {
 //           json = '{' + json;
 //           console.log(json);
-//           url = "http://localhost:8080/robiotics/doc/addnew";
+//           url = process.env.REACT_APP_API_URL + "/doc/addnew";
 //         }
   
 //         var options = {
@@ -916,7 +916,7 @@ export default Doctores;
 //       { 
 //         jstring = '{ "code" : "' + codigo +  '", "token" : "' + props.vtoken + '"}';
 //       //jstring = '{ "code" : "' + codigo +  '"}';
-//       url = "http://localhost:8080/robiotics/doc/findcode";
+//       url = process.env.REACT_APP_API_URL + "/doc/findcode";
 
 // /*
 //       var options = {

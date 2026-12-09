@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Toast from "react-bootstrap/Toast";
 import ToastContainer from "react-bootstrap/ToastContainer";
 
-const API = "http://localhost:8080/robiotics";
+const API = process.env.REACT_APP_API_URL + "";
 
 /*   Modal de búsqueda reutilizable (pacientes y médicos) */
 function ModalBusqueda({

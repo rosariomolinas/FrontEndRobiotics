@@ -179,7 +179,7 @@ async function handleOnChangeChecked(e, inx, campo){
       var url;
       const params = new URLSearchParams();
       jstring = '{}';
-              url = "http://localhost:8080/robiotics/org/traertodos";
+              url = process.env.REACT_APP_API_URL + "/org/traertodos";
 
           /* fetch de búsqueda */
           /*
@@ -217,7 +217,7 @@ async function handleOnChangeChecked(e, inx, campo){
         var url1;
         const params = new URLSearchParams();
         jstring1 = '{}';
-                url1 = "http://localhost:8080/robiotics/medica/traertodos";
+                url1 = process.env.REACT_APP_API_URL + "/medica/traertodos";
   
             /* fetch de búsqueda */
             /*
@@ -350,7 +350,7 @@ async function handleConfirm(e){
 
           });
           jstring = jstring + '] }';
-          url = "http://localhost:8080/robiotics/interv/addnew";
+          url = process.env.REACT_APP_API_URL + "/interv/addnew";
          
 
     /* fetch de búsqueda */
@@ -479,7 +479,7 @@ async function handlesearchPac(e){
        params.append('code', searchcodigo);
   params.append('token', props.vtoken);
   params.append('msg', msgactivo);
-        url = "http://localhost:8080/robiotics/pac/findcode";
+        url = process.env.REACT_APP_API_URL + "/pac/findcode";
       }
       else
       {
@@ -488,14 +488,14 @@ async function handlesearchPac(e){
           jstring = '{ "nombre" : "' + searchnombre + '", '+ msgactivo +  '}';
           params.append('nombre', searchnombre);  
           params.append('msg', msgactivo);
-          url = "http://localhost:8080/robiotics/pac/findname";
+          url = process.env.REACT_APP_API_URL + "/pac/findname";
     
         }
         else
         {
           jstring = '{'+ msgactivo + '}';
           params.append('msg', msgactivo);
-          url = "http://localhost:8080/robiotics/pac/findall";
+          url = process.env.REACT_APP_API_URL + "/pac/findall";
     
         }
     
@@ -610,20 +610,20 @@ async function handlesearchDoc(e){
       {
         jstring = '{ "code" : "' + searchDoccodigo +  '", "token" : "' + props.vtoken + '", ' + msgactivo +  '}';
        
-        url = "http://localhost:8080/robiotics/doctor/findcode";
+        url = process.env.REACT_APP_API_URL + "/doctor/findcode";
       }
       else
       {
         if (searchDocnombre)
         {
           jstring = '{ "nombre" : "' + searchDocnombre + '", '+ msgactivo +  '}';
-          url = "http://localhost:8080/robiotics/doctor/findname";
+          url = process.env.REACT_APP_API_URL + "/doctor/findname";
     
         }
         else
         {
           jstring = '{'+ msgactivo + '}';
-          url = "http://localhost:8080/robiotics/doctor/findall";
+          url = process.env.REACT_APP_API_URL + "/doctor/findall";
     
         }
     

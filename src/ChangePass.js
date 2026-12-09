@@ -2,7 +2,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 
-const API = "http://localhost:8080/robiotics/usuarios";
+const API = process.env.REACT_APP_API_URL + "/usuarios";
 function ChangePass(props) {
     const [user, setUser] = useState("")
     const [passwordOld, setPasswordOld] = useState("")  
