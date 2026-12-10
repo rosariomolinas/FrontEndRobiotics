@@ -120,8 +120,8 @@ Después abrir **http://localhost:3000**.
 |---|---|
 | Al pulsar **Ingresar** no pasa nada | El backend no está en ejecución, o `REACT_APP_API_URL` está mal. Comprobar que el backend esté en ejecución y que la dirección del `.env` sea correcta |
 | La consola del navegador (F12) muestra `CORS error` | En el `.env` del backend, `FRONTEND_URL` tiene que ser `http://localhost:3000` |
-| Cambié el `.env` y no tomó el cambio | Detené con `Ctrl+C` y volvé a ejecutar `npm start`. React lee el `.env` solo al iniciar |
-| `Something is already running on port 3000` | Respondé `Y` para usar otro puerto, o cerrá el otro programa |
+| Cambié el `.env` y no tomó el cambio | Detener con `Ctrl+C` y volvé a ejecutar `npm start`. React lee el `.env` solo al iniciar |
+| `Something is already running on port 3000` | Responder `Y` para usar otro puerto, o cerrá el otro programa |
 
 ---
 
