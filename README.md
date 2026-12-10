@@ -1,6 +1,6 @@
 # Robiotics: Frontend
 
-Interfaz web del sistema Robiotics. Permite gestionar pacientes, doctores, órganos, intervenciones y resultados.
+Frontend del sistema Robiotics. Es la interfaz web desde la que se pueden gestionar pacientes, doctores, órganos, intervenciones y resultados.
 
 - **Tecnologías:** React 18 (Create React App), React Router, React Bootstrap
 - **Backend del proyecto:** [BackEndRobiotics](https://github.com/rosariomolinas/BackEndRobiotics)
@@ -21,11 +21,9 @@ Para verificar la instalación, abrir una terminal y ejecutar:
 node -v
 npm -v
 ```
+Ambos comandos deben mostrar el número de versión instalado.
 
-Los dos comandos tienen que mostrar un número de versión.
-
-> **Importante:** ejecutar el backend antes que el frontend. Primero
-> instalar y ejecutar el **backend** siguiendo su README, y después seguir estos pasos:
+> **Importante:** el backend debe estar instalado y en ejecución antes de iniciar el frontend. Primero hay que seguir las instrucciones de su README y después continuar con los pasos que se detallan a continuación.
 
 ---
 
@@ -56,10 +54,10 @@ El archivo contiene:
 ```
 REACT_APP_API_URL=http://localhost:8080/robiotics
 ```
+Si el backend se está ejecutando localmente en el puerto 8080, se puede dejar esa dirección sin cambios.
 
-Si el backend corre en tu computadora en el puerto 8080, no hace falta cambiar nada.
-Si corre en otro puerto o en otro servidor, modificar esa dirección. Tiene que incluir
-`/robiotics` y no terminar con `/`.
+Si se utiliza otro puerto o un servidor diferente, hay que modificar la URL para que apunte a la ubicación correspondiente. La dirección debe incluir `/robiotics` y no terminar con una `/`.
+
 
 ---
 
@@ -70,15 +68,15 @@ Si corre en otro puerto o en otro servidor, modificar esa dirección. Tiene que 
 ```bash
 npm start
 ```
+Se abre el navegador en **http://localhost:3000**, donde aparece la pantalla de ingreso al sistema.
+Durante el desarrollo, la página se actualiza automáticamente cuando se guardan cambios en el código.
 
-Se abre el navegador en **http://localhost:3000** con la pantalla de ingreso.
-La página se actualiza sola cuando guardás cambios en el código.
+Para ingresar, se necesita un usuario registrado en la base de datos. Los datos de acceso deben solicitarse al equipo de desarrollo.
 
-Ingresar con un usuario registrado en la base de datos. Solicitar al equipo.
 
 ### Versión de producción
 
-Genera los archivos optimizados en la carpeta `build/`:
+Generar los archivos optimizados en la carpeta `build/`:
 
 ```bash
 npm run build
@@ -96,23 +94,23 @@ npx serve -s build
 
 | Comando | Qué hace |
 |---|---|
-| `npm install` | Instala las dependencias |
-| `npm start` | Ejecuta la aplicación en modo desarrollo en http://localhost:3000 |
-| `npm run build` | Genera la versión optimizada para producción en `build/` |
-| `npm test` | Ejecuta las pruebas |
+| `npm install` |Instala las dependencias del proyecto. |
+| `npm start` | Inicia la aplicación en modo desarrollo en http://localhost:3000 |
+| `npm run build` | Genera los archivos optimizados para producción en `build/` |
+| `npm test` | Ejecuta las pruebas del proyecto. |
 
 ---
 
 ## Orden para ejecutar el sistema completo
 
-Se necesitan **dos terminales abiertas al mismo tiempo**:
+Para utilizar Robiotics en un entorno local, es necesario mantener abiertas dos terminales: una para el backend y otra para el frontend
 
 | Terminal | Carpeta | Comando |
 |---|---|---|
 | 1 | `BackEndRobiotics` | `npm run dev` |
 | 2 | `FrontEndRobiotics` | `npm start` |
 
-Después abrí **http://localhost:3000**.
+Después abrir **http://localhost:3000**.
 
 ---
 
@@ -120,7 +118,7 @@ Después abrí **http://localhost:3000**.
 
 | Problema | Solución |
 |---|---|
-| Al pulsar **Ingresar** no pasa nada | El backend no está en ejecución, o `REACT_APP_API_URL` está mal. Revisá que el backend esté corriendo y que la dirección del `.env` sea correcta |
+| Al pulsar **Ingresar** no pasa nada | El backend no está en ejecución, o `REACT_APP_API_URL` está mal. Comprobar que el backend esté en ejecución y que la dirección del `.env` sea correcta |
 | La consola del navegador (F12) muestra `CORS error` | En el `.env` del backend, `FRONTEND_URL` tiene que ser `http://localhost:3000` |
 | Cambié el `.env` y no tomó el cambio | Detené con `Ctrl+C` y volvé a ejecutar `npm start`. React lee el `.env` solo al iniciar |
 | `Something is already running on port 3000` | Respondé `Y` para usar otro puerto, o cerrá el otro programa |
