@@ -1,5 +1,6 @@
 // Organos.js
 import React, { useState, useEffect } from "react";
+import { apiFetch } from "./services/api";
 
 const API = process.env.REACT_APP_API_URL + "/org";
 
@@ -124,7 +125,7 @@ const Organos = (props) => {
   // El backend de órganos solo tiene /org/traertodos (findall, findname y
   // findcode dan 404). Traemos todos y filtramos acá.
   async function traerTodosLosOrganos() {
-    const response = await fetch(`${API}/traertodos`);
+    const response = await apiFetch(`${API}/traertodos`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     return Array.isArray(data.lista) ? data.lista : [];
@@ -186,7 +187,7 @@ const Organos = (props) => {
     if (!codigo) return;
 
     try {
-      const response = await fetch(`${API}/remove`, {
+      const response = await apiFetch(`${API}/remove`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         mode: "cors",
@@ -231,7 +232,7 @@ const Organos = (props) => {
     }
 
     try {
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         mode: "cors",
@@ -704,7 +705,7 @@ export default Organos;
   
 //   };
 // */
-// fetch(`${url}?${params}`)
+// apiFetch(`${url}?${params}`)
 // .then( response => response.json())
 // .then( data => {
 //     setSearchGrilla(data.data);
@@ -789,7 +790,7 @@ export default Organos;
         
 //         };
       
-//       fetch(url, options)
+//       apiFetch(url, options)
 //       .then( response => response.json())
 //       .then( data => {
 //          json = data.data;
@@ -867,7 +868,7 @@ export default Organos;
           
 //           };
         
-//         fetch(url, options)
+//         apiFetch(url, options)
 //         .then( response => response.json())
 //         .then( data => {
           
@@ -919,7 +920,7 @@ export default Organos;
 //         };
 //         */
       
-//       fetch(`${url}?${params}`)
+//       apiFetch(`${url}?${params}`)
 //       .then( response => response.json())
 //       .then( data => {
 //          json = data.data;

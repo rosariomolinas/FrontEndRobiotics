@@ -1,6 +1,7 @@
 
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { apiFetch } from "./services/api";
 
 const API = process.env.REACT_APP_API_URL + "/usuarios";
 function ChangePass(props) {
@@ -29,7 +30,7 @@ function ChangePass(props) {
             body: JSON.stringify({"user" : user, "passwordold" : passwordOld,  "passwordnew" : passwordNew}),
             };
          console.log("llamar change pass");
-          fetch( `${API}/pwdUpdate`, options)
+          apiFetch( `${API}/pwdUpdate`, options)
           .then( response => 
                { 
                 const data = response.json();

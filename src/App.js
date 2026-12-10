@@ -11,6 +11,7 @@ import Intervnueva from "./Intervnueva";
 import Intervbuscar from "./Intervbuscar";
 import Resultados from "./Resultados";
 import ChangePass from "./ChangePass";
+import { setToken } from "./services/api";
 
 class App extends Component {
   constructor(props) {
@@ -19,6 +20,7 @@ class App extends Component {
   }
 
   newToken = (newToken) => {
+    setToken(newToken);
     this.setState({ token: newToken });
   };
 
@@ -27,6 +29,7 @@ class App extends Component {
   };
 
   logout = () => {
+    setToken("");
     this.setState({ token: "", profile: "" });
   };
 

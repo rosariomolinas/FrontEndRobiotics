@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Toast from "react-bootstrap/Toast";
 import ToastContainer from "react-bootstrap/ToastContainer";
+import { apiFetch } from "./services/api";
 
 const API = process.env.REACT_APP_API_URL + "";
 
@@ -156,7 +157,7 @@ const Intervnueva = (props) => {
 
   // Órganos y valores (costo / tiempo de cada estudio)
   useEffect(() => {
-    fetch(`${API}/org/traertodos`)
+    apiFetch(`${API}/org/traertodos`)
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data.lista) && data.lista.length) {
@@ -169,7 +170,7 @@ const Intervnueva = (props) => {
 
   // Medicamentos
   useEffect(() => {
-    fetch(`${API}/medica/traertodos`)
+    apiFetch(`${API}/medica/traertodos`)
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data) && data.length) {
@@ -314,7 +315,7 @@ const Intervnueva = (props) => {
     };
 
     try {
-      const response = await fetch(`${API}/interv/addnew`, {
+      const response = await apiFetch(`${API}/interv/addnew`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         mode: "cors",
@@ -375,7 +376,7 @@ const Intervnueva = (props) => {
     if (!searchactivo) params.append("activo", "true");
 
     try {
-      const response = await fetch(`${url}?${params}`);
+      const response = await apiFetch(`${url}?${params}`);
       const data = await response.json();
       const lista = Array.isArray(data.data) ? data.data : [];
       setSearchGrilla(lista);
@@ -432,7 +433,7 @@ const Intervnueva = (props) => {
     if (!searchDocactivo) params.append("activo", "true");
 
     try {
-      const response = await fetch(`${url}?${params}`);
+      const response = await apiFetch(`${url}?${params}`);
       const data = await response.json();
       const lista = Array.isArray(data.data) ? data.data : [];
       setSearchDocGrilla(lista);

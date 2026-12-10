@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { apiFetch } from "./services/api";
 
 const UPLOAD_URL = process.env.REACT_APP_API_URL + "/resu";
 
@@ -42,7 +42,7 @@ export default function Resultados() {
 
     setMensaje("Enviando…");
     try {
-      const res = await fetch(UPLOAD_URL + "/addnew", {
+      const res = await apiFetch(UPLOAD_URL + "/addnew", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

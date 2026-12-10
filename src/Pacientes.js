@@ -1,5 +1,6 @@
 // Pacientes.js
 import React, { useState, useEffect } from "react";
+import { apiFetch } from "./services/api";
 
 const API = process.env.REACT_APP_API_URL + "/pac";
 
@@ -149,7 +150,7 @@ const Pacientes = (props) => {
     if (!searchactivo) params.append("activo", "true");
 
     try {
-      const response = await fetch(`${url}?${params}`);
+      const response = await apiFetch(`${url}?${params}`);
       const data = await response.json();
       const lista = Array.isArray(data.data) ? data.data : [];
       setSearchGrilla(lista);
@@ -188,7 +189,7 @@ const Pacientes = (props) => {
     if (!codigo) return;
 
     try {
-      const response = await fetch(`${API}/remove`, {
+      const response = await apiFetch(`${API}/remove`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         mode: "cors",
@@ -230,7 +231,7 @@ const Pacientes = (props) => {
     }
 
     try {
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         mode: "cors",
@@ -265,7 +266,7 @@ const Pacientes = (props) => {
     params.append("token", props.vtoken);
 
     try {
-      const response = await fetch(`${API}/findcode?${params}`);
+      const response = await apiFetch(`${API}/findcode?${params}`);
       const data = await response.json();
       if (Array.isArray(data.data) && data.data.length) {
         cargarPaciente(data.data[0]);
@@ -719,7 +720,7 @@ export default Pacientes;
   
 //   };*/
 
-// fetch(`${url}?${params}`)
+// apiFetch(`${url}?${params}`)
 //   .then(response => response.json())
 //   .then(data => {
 //     setSearchGrilla(data.data);
@@ -734,7 +735,7 @@ export default Pacientes;
 
 // /*
 
-// fetch(url, options)
+// apiFetch(url, options)
 // .then( response => response.json())
 // .then( data => {
 //     setSearchGrilla(data.data);
@@ -823,7 +824,7 @@ export default Pacientes;
         
 //         };
       
-//       fetch(url, options)
+//       apiFetch(url, options)
 //       .then( response => response.json())
 //       .then( data => {
 //          json = data.data;
@@ -907,7 +908,7 @@ export default Pacientes;
           
 //           };
         
-//         fetch(url, options)
+//         apiFetch(url, options)
 //         .then( response => response.json())
 //         .then( data => {
           
@@ -959,7 +960,7 @@ export default Pacientes;
         
 //         };
       
-//       fetch(`${url}?${params}`)
+//       apiFetch(`${url}?${params}`)
 //       .then( response => response.json())
 //       .then( data => {
 //          json = data.data;
@@ -1366,7 +1367,7 @@ export default Pacientes;
   
 //   };*/
 
-// fetch(`${url}?${params}`)
+// apiFetch(`${url}?${params}`)
 //   .then(response => response.json())
 //   .then(data => {
 //     setSearchGrilla(data.data);
@@ -1381,7 +1382,7 @@ export default Pacientes;
 
 // /*
 
-// fetch(url, options)
+// apiFetch(url, options)
 // .then( response => response.json())
 // .then( data => {
 //     setSearchGrilla(data.data);
@@ -1470,7 +1471,7 @@ export default Pacientes;
         
 //         };
       
-//       fetch(url, options)
+//       apiFetch(url, options)
 //       .then( response => response.json())
 //       .then( data => {
 //          json = data.data;
@@ -1554,7 +1555,7 @@ export default Pacientes;
           
 //           };
         
-//         fetch(url, options)
+//         apiFetch(url, options)
 //         .then( response => response.json())
 //         .then( data => {
           
@@ -1606,7 +1607,7 @@ export default Pacientes;
         
 //         };
       
-//       fetch(`${url}?${params}`)
+//       apiFetch(`${url}?${params}`)
 //       .then( response => response.json())
 //       .then( data => {
 //          json = data.data;

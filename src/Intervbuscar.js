@@ -1,5 +1,6 @@
 // Intervbuscar.js
 import React, { useState, useEffect } from "react";
+import { apiFetch } from "./services/api";
 
 const API = process.env.REACT_APP_API_URL + "";
 
@@ -174,7 +175,7 @@ const Intervbuscar = (props) => {
   /* Carga de catálogos  */
 
   useEffect(() => {
-    fetch(`${API}/org/traertodos`)
+    apiFetch(`${API}/org/traertodos`)
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data.lista)) setListOrganos(data.lista);
@@ -183,7 +184,7 @@ const Intervbuscar = (props) => {
   }, []);
 
   useEffect(() => {
-    fetch(`${API}/medica/traertodos`)
+    apiFetch(`${API}/medica/traertodos`)
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data)) setListMedica(data);
@@ -222,7 +223,7 @@ const Intervbuscar = (props) => {
     setIntervDetailGrilla([]);
 
     try {
-      const response = await fetch(`${API}/interv/traeralgunos?${params}`);
+      const response = await apiFetch(`${API}/interv/traeralgunos?${params}`);
       const data = await response.json();
       const lista = Array.isArray(data.data) ? data.data : [];
       setIntervGrilla(lista);
@@ -273,7 +274,7 @@ const Intervbuscar = (props) => {
 
       params.append("_id", interv._id);
     try {
-      const response = await fetch(`${API}/resu/getid?${params}`);
+      const response = await apiFetch(`${API}/resu/getid?${params}`);
       const data = await response.json();
       console.log("data", data);
       const lista = data.data;
@@ -351,7 +352,7 @@ const Intervbuscar = (props) => {
     if (!searchactivo) params.append("activo", "true");
 
     try {
-      const response = await fetch(`${url}?${params}`);
+      const response = await apiFetch(`${url}?${params}`);
       const data = await response.json();
       const lista = Array.isArray(data.data) ? data.data : [];
       setSearchGrilla(lista);
@@ -414,7 +415,7 @@ const Intervbuscar = (props) => {
     if (!searchDocactivo) params.append("activo", "true");
 
     try {
-      const response = await fetch(`${url}?${params}`);
+      const response = await apiFetch(`${url}?${params}`);
       const data = await response.json();
       const lista = Array.isArray(data.data) ? data.data : [];
       setSearchDocGrilla(lista);
@@ -809,7 +810,7 @@ export default Intervbuscar;
 //             };
 //             */
           
-//           fetch(`${url}?${params}`)
+//           apiFetch(`${url}?${params}`)
 //           .then( response => response.json())
 //           .then( data => {
 //               console.log(data.lista)
@@ -846,7 +847,7 @@ export default Intervbuscar;
               
 //               };*/
             
-//             fetch(`${url}?${params}`)
+//             apiFetch(`${url}?${params}`)
 //             .then( response => response.json())
 //             .then( data => {
 //                 console.log(data)
@@ -968,7 +969,7 @@ export default Intervbuscar;
   
 //   };*/
 
-// fetch(`${url}?${params}`)
+// apiFetch(`${url}?${params}`)
 // .then( response => response.json())
 // .then( data => {
 //   console.log("res", data.data);
@@ -1114,7 +1115,7 @@ export default Intervbuscar;
 //             };
 //             */
           
-//           fetch(`${url}?${params}`)
+//           apiFetch(`${url}?${params}`)
 //           .then( response => response.json())
 //           .then( data => {
 //               console.log(data.lista)
@@ -1151,7 +1152,7 @@ export default Intervbuscar;
               
 //               };
 //             */
-//             fetch(`${url}?${params}`)
+//             apiFetch(`${url}?${params}`)
 //             .then( response => response.json())
 //             .then( data => {
 //                 console.log(data)
@@ -1285,7 +1286,7 @@ export default Intervbuscar;
   
 //   };
 // */
-// fetch(`${url}?${params}`)
+// apiFetch(`${url}?${params}`)
 // .then( response => response.json())
 // .then( data => {
   
@@ -1418,7 +1419,7 @@ export default Intervbuscar;
 //   };
 //   */
 
-// fetch(`${url}?${params}`)
+// apiFetch(`${url}?${params}`)
 // .then( response => response.json())
 // .then( data => {
 //     setSearchDocGrilla(data.data);
